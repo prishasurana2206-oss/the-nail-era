@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu & Live Quote Calculator | The Nail Era</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Marquee -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      GEL POLISH STARTING ₹399/- &nbsp;&nbsp;•&nbsp;&nbsp; TEMPORARY EXTENSIONS STARTING ₹699/- &nbsp;&nbsp;•&nbsp;&nbsp; COMPLIMENTARY ART ON 2 FINGERS &nbsp;&nbsp;•&nbsp;&nbsp; CUSTOM REUSABLE PRESS-ONS AVAILABLE &nbsp;&nbsp;•&nbsp;&nbsp; @THENAIL_.ERA &nbsp;&nbsp;•&nbsp;&nbsp;
+      GEL POLISH STARTING ₹399/- &nbsp;&nbsp;•&nbsp;&nbsp; TEMPORARY EXTENSIONS STARTING ₹699/- &nbsp;&nbsp;•&nbsp;&nbsp; COMPLIMENTARY ART ON 2 FINGERS &nbsp;&nbsp;•&nbsp;&nbsp; CUSTOM REUSABLE PRESS-ONS AVAILABLE &nbsp;&nbsp;•&nbsp;&nbsp; @THENAIL_.ERA &nbsp;&nbsp;•&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-title">The Nail Era</span>
+        <span class="brand-sub">By Krati</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" class="active">Menu & Calculator</a></li>
+        <li><a href="gallery.html">Lookbook (17)</a></li>
+        <li><a href="booking.html">Book / Press-Ons</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://www.instagram.com/thenail_.era/" target="_blank" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.84rem;">@thenail_.era</a>
+        <a href="booking.html" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.84rem;">Book Slot</a>
+        <button class="mobile-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dark Editorial Header Banner -->
+  <div class="page-banner">
+    <div class="container">
+      <span class="section-kicker">Services & Add-Ons</span>
+      <h1 class="section-title">Studio Menu & Price Estimator</h1>
+      <p class="section-subtitle">Transparent starting rates with 2 complimentary nail art fingers on every set.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="bento-grid" id="servicesPageGrid"></div>
+
+      <!-- Interactive Live Quote Calculator -->
+      <div style="margin-top: 64px;">
+        <div class="section-header" style="margin-bottom: 30px;">
+          <span class="section-kicker">Instant Estimator</span>
+          <h2 class="section-title">Estimate Your Custom Set</h2>
+        </div>
+
+        <div class="calculator-box">
+          <div>
+            <div class="form-group">
+              <label for="calcService">1. Choose Your Base Service</label>
+              <select id="calcService" class="form-control" onchange="calculateEstimate()">
+                <option value="399">Gel Polish (Starting ₹399/-)</option>
+                <option value="699" selected>Temporary Extensions (Starting ₹699/-)</option>
+                <option value="699">Custom Reusable Press-On Set (Starting ₹699/-)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="calcArtFingers">2. How Many Fingers Need Nail Art? (0 to 10)</label>
+              <input type="number" id="calcArtFingers" class="form-control" min="0" max="10" value="4" oninput="calculateEstimate()">
+              <small style="color: var(--accent-caramel); font-weight: 600;">First 2 fingers are FREE! Extra fingers start at ₹25/finger.</small>
+            </div>
+
+            <div class="form-group">
+              <label>3. Preferred Nail Shape</label>
+              <div class="shape-grid" id="shapeSelector">
+                <div class="shape-pill active" onclick="selectShape(this, 'Almond')">
+                  <strong>Almond</strong><br><small style="color: var(--text-muted);">Slender & chic</small>
+                </div>
+                <div class="shape-pill" onclick="selectShape(this, 'Soft Square')">
+                  <strong>Soft Square</strong><br><small style="color: var(--text-muted);">Clean & modern</small>
+                </div>
+                <div class="shape-pill" onclick="selectShape(this, 'Coffin / Ballerina')">
+                  <strong>Coffin</strong><br><small style="color: var(--text-muted);">Bold & tapered</small>
+                </div>
+                <div class="shape-pill" onclick="selectShape(this, 'Short Oval')">
+                  <strong>Short Oval</strong><br><small style="color: var(--text-muted);">Everyday natural</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-summary-card">
+            <span class="card-tag" style="background: rgba(223,190,138,0.2); color: var(--accent-gold);">Estimated Starting Total</span>
+            <div class="quote-total" id="calcTotal">₹749/-</div>
+            <p id="calcBreakdown" style="font-size: 0.88rem; color: rgba(245,239,230,0.84); margin-bottom: 16px;">
+              Base ₹699 + 2 extra art finger(s) @ ₹25 each (2 fingers free!)
+            </p>
+            <p style="font-size: 0.82rem; color: rgba(245,239,230,0.68); margin-bottom: 22px;">
+              *Final quote depends on 3D charms, chrome complexity, or custom press-on sizing.
+            </p>
+            <button onclick="sendEstimateToBooking()" class="btn btn-glow" style="width: 100%;">Lock In This Estimate →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Quick Chat -->
+  <a href="https://wa.me/917000472193?text=Hi%20Krati!%20I%20checked%20the%20price%20menu%20on%20The%20Nail%20Era%20website%20and%20want%20to%20book." target="_blank" class="wa-float">
+    WhatsApp Krati
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="font-size: 2rem; color: #fff;">The Nail Era</h3>
+          <p class="footer-motto">“Pouring love into every single set.”</p>
+          <p style="font-size: 0.9rem;">Appointment-only nail studio & custom reusable press-ons by Krati.</p>
+        </div>
+        <div>
+          <h4 style="color: var(--accent-gold); margin-bottom: 14px;">Explore</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem;">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">17-Design Lookbook</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="booking.html?type=presson">Order Custom Press-Ons</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color: var(--accent-gold); margin-bottom: 14px;">Inquiries & Bookings</h4>
+          <p style="font-size: 0.92rem; margin-bottom: 8px;">WhatsApp: <a href="https://wa.me/917000472193" target="_blank" style="text-decoration: underline;">+91 70004 72193</a></p>
+          <p style="font-size: 0.92rem; margin-bottom: 16px;">Instagram: <a href="https://www.instagram.com/thenail_.era/" target="_blank" style="text-decoration: underline;">@thenail_.era</a></p>
+          <a href="booking.html" class="btn btn-glow" style="padding: 10px 20px; font-size: 0.85rem;">Book Now</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 The Nail Era by Krati</span>
+        <span>Appointments & Custom Press-On Orders via WhatsApp</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    let chosenShape = "Almond";
+    renderServices("servicesPageGrid");
+    calculateEstimate();
+
+    function selectShape(el, shapeName) {
+      document.querySelectorAll(".shape-pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      chosenShape = shapeName;
+    }
+
+    function sendEstimateToBooking() {
+      const sel = document.getElementById("calcService");
+      const serviceName = sel.options[sel.selectedIndex].text.split(" (")[0];
+      const fingers = document.getElementById("calcArtFingers").value;
+      const est = document.getElementById("calcTotal").textContent;
+      window.location.href = `booking.html?service=${encodeURIComponent(serviceName)}&shape=${encodeURIComponent(chosenShape)}&notes=${encodeURIComponent(`${fingers} art fingers (Est: ${est})`)}`;
+    }
+  </script>
+</body>
+</html>
